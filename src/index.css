@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-navy antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply leading-tight;
+  }
+
+  h1 { @apply text-3xl md:text-4xl lg:text-5xl font-bold; }
+  h2 { @apply text-2xl md:text-3xl font-bold; }
+  h3 { @apply text-xl md:text-2xl font-semibold; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 min-h-[44px] bg-brand-red text-white font-semibold rounded-lg
+           hover:bg-brand-red-dark active:bg-brand-red-dark transition-colors duration-200 focus:outline-none focus:ring-2
+           focus:ring-brand-red focus:ring-offset-2 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 min-h-[44px] border-2 border-brand-navy text-brand-navy
+           font-semibold rounded-lg hover:bg-brand-navy hover:text-white active:bg-brand-navy-dark active:text-white
+           transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2 cursor-pointer;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 overflow-hidden transition-all duration-200
+           hover:border-gray-300 hover:shadow-sm;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+}
+
+button, [role="button"], [type="submit"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
